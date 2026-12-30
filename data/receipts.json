@@ -1,0 +1,130 @@
+[
+  {
+    "receipt_id": "RCV-8001",
+    "po_number": "PO-4001",
+    "warehouse": "SEA-HUB-01",
+    "received_qty": 100,
+    "received_date": "2026-11-04",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8002",
+    "po_number": "PO-4002",
+    "warehouse": "ORD-HUB-02",
+    "received_qty": 20,
+    "received_date": "2026-11-05",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8003",
+    "po_number": "PO-4003",
+    "warehouse": "MSP-COLD-01",
+    "received_qty": 250,
+    "received_date": "2026-11-06",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8004",
+    "po_number": "PO-4004",
+    "warehouse": "PDX-HUB-01",
+    "received_qty": 80,
+    "received_date": "2026-11-07",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8005",
+    "po_number": "PO-4005",
+    "warehouse": "DTW-WH-01",
+    "received_qty": 8,
+    "received_date": "2026-11-08",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8006",
+    "po_number": "PO-4006",
+    "warehouse": "MEM-HUB-03",
+    "received_qty": 45,
+    "received_date": "2026-11-09",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8009",
+    "po_number": "PO-4009",
+    "warehouse": "TAC-HUB-01",
+    "received_qty": 50,
+    "received_date": "2026-11-10",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8010",
+    "po_number": "PO-4010",
+    "warehouse": "PIT-FLEET-01",
+    "received_qty": 15,
+    "received_date": "2026-11-11",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8011",
+    "po_number": "PO-4011",
+    "warehouse": "IND-WH-02",
+    "received_qty": 30,
+    "received_date": "2026-11-12",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8012",
+    "po_number": "PO-4012",
+    "warehouse": "ORD-HUB-01",
+    "received_qty": 100,
+    "received_date": "2026-11-13",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8014",
+    "po_number": "PO-4014",
+    "warehouse": "CMH-HUB-01",
+    "received_qty": 160,
+    "received_date": "2026-11-14",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8015",
+    "po_number": "PO-4015",
+    "warehouse": "ORD-HUB-01",
+    "received_qty": 120,
+    "received_date": "2026-11-15",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8016",
+    "po_number": "PO-4016",
+    "warehouse": "BOS-FAC-01",
+    "received_qty": 16,
+    "received_date": "2026-11-16",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8017",
+    "po_number": "PO-4017",
+    "warehouse": "SEA-HUB-01",
+    "received_qty": 120,
+    "received_date": "2026-11-17",
+    "condition": "good"
+  },
+  {
+    "receipt_id": "RCV-8018",
+    "po_number": "PO-4018",
+    "warehouse": "ORD-WH-03",
+    "received_qty": 20,
+    "received_date": "2026-11-18",
+    "condition": "partial_delivery"
+  },
+  {
+    "receipt_id": "RCV-8020",
+    "po_number": "PO-4020",
+    "warehouse": "STL-FLEET-01",
+    "received_qty": 18,
+    "received_date": "2026-11-19",
+    "condition": "good"
+  }
+]

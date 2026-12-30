@@ -1,0 +1,27 @@
+name: bedrock-nova-lite
+provider: bedrock
+region: us-east-1
+description: "Single-model Bedrock config using Amazon Nova Lite via Converse API."
+routing:
+  enabled: false
+models:
+  fast:
+    model_id: us.amazon.nova-lite-v1:0
+    max_tokens: 768
+    temperature: 0.0
+    input_cost_per_1m_usd: 0.06
+    output_cost_per_1m_usd: 0.24
+  strong:
+    model_id: us.amazon.nova-lite-v1:0
+    max_tokens: 768
+    temperature: 0.0
+    input_cost_per_1m_usd: 0.06
+    output_cost_per_1m_usd: 0.24
+retries:
+  max_attempts: 3
+  base_delay_ms: 400
+  timeout_seconds: 30
+guardrails:
+  enabled: false
+  guardrail_id: ""
+  guardrail_version: "DRAFT"

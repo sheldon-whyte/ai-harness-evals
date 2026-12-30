@@ -1,0 +1,42 @@
+[
+  {
+    "invoice_id": "INV-9001",
+    "po_number": "PO-4001",
+    "vendor": "Harborline Packaging Co.",
+    "amount": 4200,
+    "status": "paid",
+    "processed_date": "2026-11-06"
+  },
+  {
+    "invoice_id": "INV-9002",
+    "po_number": "PO-4002",
+    "vendor": "Summit Fleet Tires LLC",
+    "amount": 7600,
+    "status": "paid",
+    "processed_date": "2026-11-07"
+  },
+  {
+    "invoice_id": "INV-9009",
+    "po_number": "PO-4009",
+    "vendor": "Timberline Crate Works",
+    "amount": 6000,
+    "status": "pending",
+    "processed_date": "2026-11-11"
+  },
+  {
+    "invoice_id": "INV-9010",
+    "po_number": "PO-4010",
+    "vendor": "Keystone Fuel Solutions",
+    "amount": 4800,
+    "status": "paid",
+    "processed_date": "2026-11-12"
+  },
+  {
+    "invoice_id": "INV-9016",
+    "po_number": "PO-4016",
+    "vendor": "Granite Dock Seals LLC",
+    "amount": 8320,
+    "status": "pending",
+    "processed_date": "2026-11-17"
+  }
+]

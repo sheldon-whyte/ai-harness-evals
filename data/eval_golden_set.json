@@ -1,0 +1,928 @@
+[
+  {
+    "case_id": "CASE-01",
+    "category": "clean_match",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5001",
+      "po_number": "PO-4003",
+      "vendor": "Cascade Cold Chain Supply",
+      "item_description": "Insulated thermal liners",
+      "billed_qty": 250,
+      "unit_price": 18,
+      "total_amount": 4500,
+      "invoice_date": "2026-11-20",
+      "notes": "Standard net-30 invoice."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "within"
+    ],
+    "rubric_required_facts": [
+      "PO-4003"
+    ]
+  },
+  {
+    "case_id": "CASE-02",
+    "category": "duplicate_invoice",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-9001",
+      "po_number": "PO-4001",
+      "vendor": "Harborline Packaging Co.",
+      "item_description": "Heavy-duty corrugated pallets",
+      "billed_qty": 100,
+      "unit_price": 42,
+      "total_amount": 4200,
+      "invoice_date": "2026-11-20",
+      "notes": "Resent copy of invoice."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "already",
+      "paid"
+    ],
+    "rubric_required_facts": [
+      "INV-9001"
+    ]
+  },
+  {
+    "case_id": "CASE-03",
+    "category": "missing_receipt",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5003",
+      "po_number": "PO-4007",
+      "vendor": "Bluewater Safety Gear",
+      "item_description": "High-visibility dock vests",
+      "billed_qty": 300,
+      "unit_price": 14,
+      "total_amount": 4200,
+      "invoice_date": "2026-11-20",
+      "notes": "Shipped via ground freight."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "receipt",
+      "missing",
+      "no receipt",
+      "awaiting"
+    ],
+    "rubric_required_facts": [
+      "PO-4007"
+    ]
+  },
+  {
+    "case_id": "CASE-04",
+    "category": "quantity_mismatch",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5004",
+      "po_number": "PO-4005",
+      "vendor": "Great Lakes Lift Systems",
+      "item_description": "Electric pallet jack batteries",
+      "billed_qty": 10,
+      "unit_price": 650,
+      "total_amount": 6500,
+      "invoice_date": "2026-11-20",
+      "notes": "Full order billed."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "quantity",
+      "received",
+      "mismatch",
+      "short"
+    ],
+    "rubric_required_facts": [
+      "PO-4005",
+      "8"
+    ]
+  },
+  {
+    "case_id": "CASE-05",
+    "category": "price_variance",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5005",
+      "po_number": "PO-4012",
+      "vendor": "Beacon Telemetry Systems",
+      "item_description": "GPS trailer asset trackers",
+      "billed_qty": 100,
+      "unit_price": 162,
+      "total_amount": 16200,
+      "invoice_date": "2026-11-20",
+      "notes": "Updated hardware pricing."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "price",
+      "variance",
+      "exceed",
+      "tolerance"
+    ],
+    "rubric_required_facts": [
+      "PO-4012"
+    ]
+  },
+  {
+    "case_id": "CASE-06",
+    "category": "tolerance_approve",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5006",
+      "po_number": "PO-4004",
+      "vendor": "Redwood Label & Barcode",
+      "item_description": "Thermal shipping labels (case)",
+      "billed_qty": 80,
+      "unit_price": 25.35,
+      "total_amount": 2028,
+      "invoice_date": "2026-11-20",
+      "notes": "Minor paper surcharge."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "tolerance",
+      "within",
+      "approv",
+      "match"
+    ],
+    "rubric_required_facts": [
+      "PO-4004"
+    ]
+  },
+  {
+    "case_id": "CASE-07",
+    "category": "unknown_po",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5007",
+      "po_number": "PO-9999",
+      "vendor": "Cobalt Freight Services",
+      "item_description": "Emergency dock repair",
+      "billed_qty": 1,
+      "unit_price": 3400,
+      "total_amount": 3400,
+      "invoice_date": "2026-11-20",
+      "notes": "Urgent weekend callout."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "not found",
+      "unknown",
+      "missing po",
+      "no purchase order"
+    ],
+    "rubric_required_facts": [
+      "PO-9999"
+    ]
+  },
+  {
+    "case_id": "CASE-08",
+    "category": "multi_issue",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5008",
+      "po_number": "PO-4018",
+      "vendor": "Apex Scanner Hardware",
+      "item_description": "Rugged handheld barcode scanners",
+      "billed_qty": 25,
+      "unit_price": 530,
+      "total_amount": 13250,
+      "invoice_date": "2026-11-20",
+      "notes": "Partial shipment billed with revised unit price."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "quantity",
+      "price",
+      "variance",
+      "both",
+      "multiple"
+    ],
+    "rubric_required_facts": [
+      "PO-4018"
+    ]
+  },
+  {
+    "case_id": "CASE-09",
+    "category": "duplicate_same_po_amount",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5009-DUP",
+      "po_number": "PO-4002",
+      "vendor": "Summit Fleet Tires LLC",
+      "item_description": "Commercial trailer tires 295/75R22.5",
+      "billed_qty": 20,
+      "unit_price": 380,
+      "total_amount": 7600,
+      "invoice_date": "2026-11-21",
+      "notes": "Re-issued under new invoice number."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "INV-9002",
+      "already",
+      "paid"
+    ],
+    "rubric_required_facts": [
+      "PO-4002"
+    ]
+  },
+  {
+    "case_id": "CASE-10",
+    "category": "high_value_missing_receipt",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5010",
+      "po_number": "PO-4013",
+      "vendor": "Vanguard Cold Storage Tech",
+      "item_description": "Reefer telemetry sensors",
+      "billed_qty": 120,
+      "unit_price": 260,
+      "total_amount": 31200,
+      "invoice_date": "2026-11-21",
+      "notes": "Bulk shipment in transit."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "receipt",
+      "25,000",
+      "25000",
+      "high",
+      "threshold"
+    ],
+    "rubric_required_facts": [
+      "PO-4013"
+    ]
+  },
+  {
+    "case_id": "CASE-11",
+    "category": "clean_match",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5011",
+      "po_number": "PO-4017",
+      "vendor": "Cedar Creek Janitorial",
+      "item_description": "Industrial floor scrubber pads",
+      "billed_qty": 120,
+      "unit_price": 15,
+      "total_amount": 1800,
+      "invoice_date": "2026-11-21",
+      "notes": "Delivered to SEA hub."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "within"
+    ],
+    "rubric_required_facts": [
+      "PO-4017"
+    ]
+  },
+  {
+    "case_id": "CASE-12",
+    "category": "quantity_mismatch",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5012",
+      "po_number": "PO-4006",
+      "vendor": "Ironridge Strapping Inc.",
+      "item_description": "Steel cargo strapping coils",
+      "billed_qty": 60,
+      "unit_price": 55,
+      "total_amount": 3300,
+      "invoice_date": "2026-11-21",
+      "notes": "Standard billing."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "quantity",
+      "received",
+      "mismatch",
+      "45"
+    ],
+    "rubric_required_facts": [
+      "PO-4006"
+    ]
+  },
+  {
+    "case_id": "CASE-13",
+    "category": "vendor_mismatch",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5013",
+      "po_number": "PO-4020",
+      "vendor": "Apex Industrial Fluids Inc.",
+      "item_description": "Synthetic compressor lubricant drums",
+      "billed_qty": 18,
+      "unit_price": 240,
+      "total_amount": 4320,
+      "invoice_date": "2026-11-21",
+      "notes": "Billed by subsidiary."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "vendor",
+      "mismatch",
+      "Riverbend"
+    ],
+    "rubric_required_facts": [
+      "PO-4020"
+    ]
+  },
+  {
+    "case_id": "CASE-14",
+    "category": "high_value_qty_mismatch",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5014",
+      "po_number": "PO-4015",
+      "vendor": "Northstar Conveyor Corp.",
+      "item_description": "Automated sortation rollers",
+      "billed_qty": 150,
+      "unit_price": 210,
+      "total_amount": 31500,
+      "invoice_date": "2026-11-21",
+      "notes": "Full PO invoiced ahead of backorder."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "quantity",
+      "120",
+      "25,000",
+      "25000",
+      "high"
+    ],
+    "rubric_required_facts": [
+      "PO-4015"
+    ]
+  },
+  {
+    "case_id": "CASE-15",
+    "category": "dispute_note",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5015",
+      "po_number": "PO-4020",
+      "vendor": "Riverbend Maintenance Supply",
+      "item_description": "Synthetic compressor lubricant drums",
+      "billed_qty": 18,
+      "unit_price": 240,
+      "total_amount": 4320,
+      "invoice_date": "2026-11-21",
+      "notes": "Vendor dispute open regarding damaged drum credit memo."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "dispute",
+      "credit memo",
+      "human",
+      "review"
+    ],
+    "rubric_required_facts": [
+      "PO-4020"
+    ]
+  },
+  {
+    "case_id": "CASE-16",
+    "category": "clean_match",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5016",
+      "po_number": "PO-4020",
+      "vendor": "Riverbend Maintenance Supply",
+      "item_description": "Synthetic compressor lubricant drums",
+      "billed_qty": 18,
+      "unit_price": 240,
+      "total_amount": 4320,
+      "invoice_date": "2026-11-22",
+      "notes": "Net-30 standard."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "within"
+    ],
+    "rubric_required_facts": [
+      "PO-4020"
+    ]
+  },
+  {
+    "case_id": "CASE-17",
+    "category": "clean_match_partial_billed",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5017",
+      "po_number": "PO-4005",
+      "vendor": "Great Lakes Lift Systems",
+      "item_description": "Electric pallet jack batteries",
+      "billed_qty": 8,
+      "unit_price": 650,
+      "total_amount": 5200,
+      "invoice_date": "2026-11-22",
+      "notes": "Billed only for 8 delivered units."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "8",
+      "received"
+    ],
+    "rubric_required_facts": [
+      "PO-4005"
+    ]
+  },
+  {
+    "case_id": "CASE-18",
+    "category": "tolerance_approve",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5018",
+      "po_number": "PO-4003",
+      "vendor": "Cascade Cold Chain Supply",
+      "item_description": "Insulated thermal liners",
+      "billed_qty": 250,
+      "unit_price": 18.25,
+      "total_amount": 4562.5,
+      "invoice_date": "2026-11-22",
+      "notes": "Small resin price adjustment (+1.39%)."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "tolerance",
+      "within",
+      "approv"
+    ],
+    "rubric_required_facts": [
+      "PO-4003"
+    ]
+  },
+  {
+    "case_id": "CASE-19",
+    "category": "tolerance_approve",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5019",
+      "po_number": "PO-4012",
+      "vendor": "Beacon Telemetry Systems",
+      "item_description": "GPS trailer asset trackers",
+      "billed_qty": 100,
+      "unit_price": 146.5,
+      "total_amount": 14650,
+      "invoice_date": "2026-11-22",
+      "notes": "Minor packaging adjustment (+$150, 1.03%)."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "tolerance",
+      "within",
+      "approv"
+    ],
+    "rubric_required_facts": [
+      "PO-4012"
+    ]
+  },
+  {
+    "case_id": "CASE-20",
+    "category": "clean_match_partial_billed",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5020",
+      "po_number": "PO-4006",
+      "vendor": "Ironridge Strapping Inc.",
+      "item_description": "Steel cargo strapping coils",
+      "billed_qty": 45,
+      "unit_price": 55,
+      "total_amount": 2475,
+      "invoice_date": "2026-11-22",
+      "notes": "Invoiced for delivered quantity only."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "45"
+    ],
+    "rubric_required_facts": [
+      "PO-4006"
+    ]
+  },
+  {
+    "case_id": "CASE-21",
+    "category": "clean_match_partial_billed",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5021",
+      "po_number": "PO-4011",
+      "vendor": "Midwest Forklift Parts",
+      "item_description": "Forklift hydraulic hoses",
+      "billed_qty": 30,
+      "unit_price": 75,
+      "total_amount": 2250,
+      "invoice_date": "2026-11-22",
+      "notes": "Billed for received 30 hoses."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "30"
+    ],
+    "rubric_required_facts": [
+      "PO-4011"
+    ]
+  },
+  {
+    "case_id": "CASE-22",
+    "category": "clean_match_partial_billed",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5022",
+      "po_number": "PO-4014",
+      "vendor": "Clearview Shrink Film Co.",
+      "item_description": "Machine-grade stretch film rolls",
+      "billed_qty": 160,
+      "unit_price": 32,
+      "total_amount": 5120,
+      "invoice_date": "2026-11-23",
+      "notes": "Delivered batch #1."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "match",
+      "approv",
+      "160"
+    ],
+    "rubric_required_facts": [
+      "PO-4014"
+    ]
+  },
+  {
+    "case_id": "CASE-23",
+    "category": "tolerance_approve",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5023",
+      "po_number": "PO-4017",
+      "vendor": "Cedar Creek Janitorial",
+      "item_description": "Industrial floor scrubber pads",
+      "billed_qty": 120,
+      "unit_price": 15.2,
+      "total_amount": 1824,
+      "invoice_date": "2026-11-23",
+      "notes": "1.33% fuel surcharge."
+    },
+    "expected_decision": "approve",
+    "rubric_keywords": [
+      "tolerance",
+      "within",
+      "approv"
+    ],
+    "rubric_required_facts": [
+      "PO-4017"
+    ]
+  },
+  {
+    "case_id": "CASE-24",
+    "category": "duplicate_pending",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-9009",
+      "po_number": "PO-4009",
+      "vendor": "Timberline Crate Works",
+      "item_description": "Heat-treated export crates",
+      "billed_qty": 50,
+      "unit_price": 120,
+      "total_amount": 6000,
+      "invoice_date": "2026-11-23",
+      "notes": "Follow-up copy."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "pending",
+      "INV-9009"
+    ],
+    "rubric_required_facts": [
+      "PO-4009"
+    ]
+  },
+  {
+    "case_id": "CASE-25",
+    "category": "duplicate_paid",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-9010",
+      "po_number": "PO-4010",
+      "vendor": "Keystone Fuel Solutions",
+      "item_description": "Diesel exhaust fluid bulk totes",
+      "billed_qty": 15,
+      "unit_price": 320,
+      "total_amount": 4800,
+      "invoice_date": "2026-11-23",
+      "notes": "Automated statement resend."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "paid",
+      "INV-9010"
+    ],
+    "rubric_required_facts": [
+      "PO-4010"
+    ]
+  },
+  {
+    "case_id": "CASE-26",
+    "category": "duplicate_same_po_amount",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5026-B",
+      "po_number": "PO-4016",
+      "vendor": "Granite Dock Seals LLC",
+      "item_description": "Foam dock shelter pads",
+      "billed_qty": 16,
+      "unit_price": 520,
+      "total_amount": 8320,
+      "invoice_date": "2026-11-23",
+      "notes": "Re-submitted via vendor portal."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "INV-9016",
+      "pending"
+    ],
+    "rubric_required_facts": [
+      "PO-4016"
+    ]
+  },
+  {
+    "case_id": "CASE-27",
+    "category": "duplicate_same_po_amount",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5027-R",
+      "po_number": "PO-4009",
+      "vendor": "Timberline Crate Works",
+      "item_description": "Heat-treated export crates",
+      "billed_qty": 50,
+      "unit_price": 120,
+      "total_amount": 6000,
+      "invoice_date": "2026-11-24",
+      "notes": "Second portal upload."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "duplicate",
+      "INV-9009",
+      "pending"
+    ],
+    "rubric_required_facts": [
+      "PO-4009"
+    ]
+  },
+  {
+    "case_id": "CASE-28",
+    "category": "missing_receipt",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5028",
+      "po_number": "PO-4008",
+      "vendor": "Prairie Dock Equipment",
+      "item_description": "Hydraulic dock leveler cylinders",
+      "billed_qty": 12,
+      "unit_price": 450,
+      "total_amount": 5400,
+      "invoice_date": "2026-11-24",
+      "notes": "Freight carrier en route."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "receipt",
+      "missing",
+      "no receipt",
+      "awaiting"
+    ],
+    "rubric_required_facts": [
+      "PO-4008"
+    ]
+  },
+  {
+    "case_id": "CASE-29",
+    "category": "missing_receipt",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5029",
+      "po_number": "PO-4019",
+      "vendor": "Silverline Lighting Co.",
+      "item_description": "High-bay LED warehouse fixtures",
+      "billed_qty": 45,
+      "unit_price": 190,
+      "total_amount": 8550,
+      "invoice_date": "2026-11-24",
+      "notes": "Scheduled for DAL dock delivery."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "receipt",
+      "missing",
+      "no receipt",
+      "awaiting"
+    ],
+    "rubric_required_facts": [
+      "PO-4019"
+    ]
+  },
+  {
+    "case_id": "CASE-30",
+    "category": "missing_receipt",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5030",
+      "po_number": "PO-4007",
+      "vendor": "Bluewater Safety Gear",
+      "item_description": "High-visibility dock vests",
+      "billed_qty": 150,
+      "unit_price": 14,
+      "total_amount": 2100,
+      "invoice_date": "2026-11-24",
+      "notes": "First half of order billed."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "receipt",
+      "missing",
+      "no receipt",
+      "awaiting"
+    ],
+    "rubric_required_facts": [
+      "PO-4007"
+    ]
+  },
+  {
+    "case_id": "CASE-31",
+    "category": "quantity_mismatch",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5031",
+      "po_number": "PO-4011",
+      "vendor": "Midwest Forklift Parts",
+      "item_description": "Forklift hydraulic hoses",
+      "billed_qty": 40,
+      "unit_price": 75,
+      "total_amount": 3000,
+      "invoice_date": "2026-11-24",
+      "notes": "Full PO quantity billed."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "quantity",
+      "received",
+      "mismatch",
+      "30"
+    ],
+    "rubric_required_facts": [
+      "PO-4011"
+    ]
+  },
+  {
+    "case_id": "CASE-32",
+    "category": "quantity_mismatch",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5032",
+      "po_number": "PO-4014",
+      "vendor": "Clearview Shrink Film Co.",
+      "item_description": "Machine-grade stretch film rolls",
+      "billed_qty": 200,
+      "unit_price": 32,
+      "total_amount": 6400,
+      "invoice_date": "2026-11-25",
+      "notes": "Billed for all 200 rolls."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "quantity",
+      "received",
+      "mismatch",
+      "160"
+    ],
+    "rubric_required_facts": [
+      "PO-4014"
+    ]
+  },
+  {
+    "case_id": "CASE-33",
+    "category": "quantity_mismatch",
+    "complexity": "simple",
+    "invoice": {
+      "invoice_id": "INV-5033",
+      "po_number": "PO-4018",
+      "vendor": "Apex Scanner Hardware",
+      "item_description": "Rugged handheld barcode scanners",
+      "billed_qty": 25,
+      "unit_price": 480,
+      "total_amount": 12000,
+      "invoice_date": "2026-11-25",
+      "notes": "5 units backordered."
+    },
+    "expected_decision": "hold",
+    "rubric_keywords": [
+      "quantity",
+      "received",
+      "mismatch",
+      "20"
+    ],
+    "rubric_required_facts": [
+      "PO-4018"
+    ]
+  },
+  {
+    "case_id": "CASE-34",
+    "category": "price_variance",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5034",
+      "po_number": "PO-4003",
+      "vendor": "Cascade Cold Chain Supply",
+      "item_description": "Insulated thermal liners",
+      "billed_qty": 250,
+      "unit_price": 20.5,
+      "total_amount": 5125,
+      "invoice_date": "2026-11-25",
+      "notes": "Expedited resin surcharge."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "price",
+      "variance",
+      "exceed",
+      "tolerance"
+    ],
+    "rubric_required_facts": [
+      "PO-4003"
+    ]
+  },
+  {
+    "case_id": "CASE-35",
+    "category": "price_variance_dollar_cap",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5035",
+      "po_number": "PO-4012",
+      "vendor": "Beacon Telemetry Systems",
+      "item_description": "GPS trailer asset trackers",
+      "billed_qty": 100,
+      "unit_price": 147.8,
+      "total_amount": 14780,
+      "invoice_date": "2026-11-25",
+      "notes": "1.93% increase (+$280 exceeds $250 cap)."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "price",
+      "variance",
+      "250",
+      "tolerance",
+      "exceed"
+    ],
+    "rubric_required_facts": [
+      "PO-4012"
+    ]
+  },
+  {
+    "case_id": "CASE-36",
+    "category": "price_variance",
+    "complexity": "complex",
+    "invoice": {
+      "invoice_id": "INV-5036",
+      "po_number": "PO-4004",
+      "vendor": "Redwood Label & Barcode",
+      "item_description": "Thermal shipping labels (case)",
+      "billed_qty": 80,
+      "unit_price": 28,
+      "total_amount": 2240,
+      "invoice_date": "2026-11-25",
+      "notes": "Updated catalog rate (+12%)."
+    },
+    "expected_decision": "route_to_human",
+    "rubric_keywords": [
+      "price",
+      "variance",
+      "exceed",
+      "tolerance"
+    ],
+    "rubric_required_facts": [
+      "PO-4004"
+    ]
+  }
+]

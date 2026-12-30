@@ -1,0 +1,202 @@
+[
+  {
+    "po_number": "PO-4001",
+    "vendor": "Harborline Packaging Co.",
+    "item_description": "Heavy-duty corrugated pallets",
+    "ordered_qty": 100,
+    "unit_price": 42,
+    "total_amount": 4200,
+    "cost_center": "OPS-SEA",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4002",
+    "vendor": "Summit Fleet Tires LLC",
+    "item_description": "Commercial trailer tires 295/75R22.5",
+    "ordered_qty": 20,
+    "unit_price": 380,
+    "total_amount": 7600,
+    "cost_center": "FLEET-ORD",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4003",
+    "vendor": "Cascade Cold Chain Supply",
+    "item_description": "Insulated thermal liners",
+    "ordered_qty": 250,
+    "unit_price": 18,
+    "total_amount": 4500,
+    "cost_center": "COLD-MSP",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4004",
+    "vendor": "Redwood Label & Barcode",
+    "item_description": "Thermal shipping labels (case)",
+    "ordered_qty": 80,
+    "unit_price": 25,
+    "total_amount": 2000,
+    "cost_center": "OPS-PDX",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4005",
+    "vendor": "Great Lakes Lift Systems",
+    "item_description": "Electric pallet jack batteries",
+    "ordered_qty": 10,
+    "unit_price": 650,
+    "total_amount": 6500,
+    "cost_center": "WH-DTW",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4006",
+    "vendor": "Ironridge Strapping Inc.",
+    "item_description": "Steel cargo strapping coils",
+    "ordered_qty": 60,
+    "unit_price": 55,
+    "total_amount": 3300,
+    "cost_center": "OPS-MEM",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4007",
+    "vendor": "Bluewater Safety Gear",
+    "item_description": "High-visibility dock vests",
+    "ordered_qty": 300,
+    "unit_price": 14,
+    "total_amount": 4200,
+    "cost_center": "SAFE-SAV",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4008",
+    "vendor": "Prairie Dock Equipment",
+    "item_description": "Hydraulic dock leveler cylinders",
+    "ordered_qty": 12,
+    "unit_price": 450,
+    "total_amount": 5400,
+    "cost_center": "FAC-MCI",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4009",
+    "vendor": "Timberline Crate Works",
+    "item_description": "Heat-treated export crates",
+    "ordered_qty": 50,
+    "unit_price": 120,
+    "total_amount": 6000,
+    "cost_center": "OPS-TAC",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4010",
+    "vendor": "Keystone Fuel Solutions",
+    "item_description": "Diesel exhaust fluid bulk totes",
+    "ordered_qty": 15,
+    "unit_price": 320,
+    "total_amount": 4800,
+    "cost_center": "FLEET-PIT",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4011",
+    "vendor": "Midwest Forklift Parts",
+    "item_description": "Forklift hydraulic hoses",
+    "ordered_qty": 40,
+    "unit_price": 75,
+    "total_amount": 3000,
+    "cost_center": "WH-IND",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4012",
+    "vendor": "Beacon Telemetry Systems",
+    "item_description": "GPS trailer asset trackers",
+    "ordered_qty": 100,
+    "unit_price": 145,
+    "total_amount": 14500,
+    "cost_center": "IT-OPS",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4013",
+    "vendor": "Vanguard Cold Storage Tech",
+    "item_description": "Reefer telemetry sensors",
+    "ordered_qty": 120,
+    "unit_price": 260,
+    "total_amount": 31200,
+    "cost_center": "COLD-MSP",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4014",
+    "vendor": "Clearview Shrink Film Co.",
+    "item_description": "Machine-grade stretch film rolls",
+    "ordered_qty": 200,
+    "unit_price": 32,
+    "total_amount": 6400,
+    "cost_center": "OPS-CMH",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4015",
+    "vendor": "Northstar Conveyor Corp.",
+    "item_description": "Automated sortation rollers",
+    "ordered_qty": 150,
+    "unit_price": 210,
+    "total_amount": 31500,
+    "cost_center": "WH-ORD",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4016",
+    "vendor": "Granite Dock Seals LLC",
+    "item_description": "Foam dock shelter pads",
+    "ordered_qty": 16,
+    "unit_price": 520,
+    "total_amount": 8320,
+    "cost_center": "FAC-BOS",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4017",
+    "vendor": "Cedar Creek Janitorial",
+    "item_description": "Industrial floor scrubber pads",
+    "ordered_qty": 120,
+    "unit_price": 15,
+    "total_amount": 1800,
+    "cost_center": "FAC-SEA",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4018",
+    "vendor": "Apex Scanner Hardware",
+    "item_description": "Rugged handheld barcode scanners",
+    "ordered_qty": 25,
+    "unit_price": 480,
+    "total_amount": 12000,
+    "cost_center": "IT-WH",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4019",
+    "vendor": "Silverline Lighting Co.",
+    "item_description": "High-bay LED warehouse fixtures",
+    "ordered_qty": 45,
+    "unit_price": 190,
+    "total_amount": 8550,
+    "cost_center": "FAC-DAL",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-4020",
+    "vendor": "Riverbend Maintenance Supply",
+    "item_description": "Synthetic compressor lubricant drums",
+    "ordered_qty": 18,
+    "unit_price": 240,
+    "total_amount": 4320,
+    "cost_center": "FLEET-STL",
+    "status": "open"
+  }
+]

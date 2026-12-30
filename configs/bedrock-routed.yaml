@@ -1,0 +1,35 @@
+name: bedrock-routed-nova-haiku
+provider: bedrock
+region: us-east-1
+description: "Routed Bedrock config: Amazon Nova Micro for simple cases, Claude Haiku 4.5 for complex exceptions."
+routing:
+  enabled: true
+  complex_amount_threshold: 10000.0
+  complex_variance_pct: 5.0
+  always_strong_keywords:
+    - duplicate
+    - dispute
+    - partial
+    - credit memo
+    - rush
+models:
+  fast:
+    model_id: us.amazon.nova-micro-v1:0
+    max_tokens: 768
+    temperature: 0.0
+    input_cost_per_1m_usd: 0.035
+    output_cost_per_1m_usd: 0.14
+  strong:
+    model_id: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    max_tokens: 768
+    temperature: 0.0
+    input_cost_per_1m_usd: 1.00
+    output_cost_per_1m_usd: 5.00
+retries:
+  max_attempts: 3
+  base_delay_ms: 400
+  timeout_seconds: 30
+guardrails:
+  enabled: false
+  guardrail_id: ""
+  guardrail_version: "DRAFT"

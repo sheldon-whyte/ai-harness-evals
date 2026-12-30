@@ -1,0 +1,36 @@
+name: offline-routed
+provider: offline
+description: "Offline demo with routing: simple cases -> fast tier, complex cases -> strong tier."
+routing:
+  enabled: true
+  complex_amount_threshold: 10000.0
+  complex_variance_pct: 5.0
+  always_strong_keywords:
+    - duplicate
+    - dispute
+    - partial
+    - credit memo
+    - rush
+models:
+  fast:
+    model_id: offline-fast-v1
+    profile: fast
+    max_tokens: 512
+    temperature: 0.0
+    input_cost_per_1m_usd: 0.035
+    output_cost_per_1m_usd: 0.14
+  strong:
+    model_id: offline-strong-v1
+    profile: strong
+    max_tokens: 768
+    temperature: 0.0
+    input_cost_per_1m_usd: 0.80
+    output_cost_per_1m_usd: 4.00
+retries:
+  max_attempts: 3
+  base_delay_ms: 150
+  timeout_seconds: 15
+guardrails:
+  enabled: false
+  guardrail_id: ""
+  guardrail_version: "DRAFT"
