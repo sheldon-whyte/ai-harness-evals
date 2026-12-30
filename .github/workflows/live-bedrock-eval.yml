@@ -1,0 +1,64 @@
+name: Live Bedrock Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      configs:
+        description: "Space-separated model config paths"
+        required: true
+        default: "configs/bedrock-nova-lite.yaml configs/bedrock-haiku.yaml"
+      limit:
+        description: "Max golden-set cases to run (keeps Bedrock spend small)"
+        required: false
+        default: "15"
+      aws_region:
+        description: "AWS region for Bedrock"
+        required: false
+        default: "us-east-1"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  live-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_BEDROCK_EVAL_ROLE_ARN }}
+          aws-region: ${{ inputs.aws_region }}
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run live Bedrock eval scoreboard
+        run: |
+          ARGS=""
+          for cfg in ${{ inputs.configs }}; do
+            ARGS="$ARGS --config $cfg"
+          done
+          mkdir -p eval-results
+          python -m harness.cli eval $ARGS \
+            --thresholds configs/eval-thresholds.yaml \
+            --limit "${{ inputs.limit }}" \
+            --json-out eval-results/live-scoreboard.json \
+            --markdown-out eval-results/live-scoreboard.md
+
+      - name: Post scoreboard to job summary
+        if: always()
+        run: cat eval-results/live-scoreboard.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload live scoreboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-bedrock-scoreboard
+          path: eval-results/

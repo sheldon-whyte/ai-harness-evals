@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# CDK
+cdk.out/
+infra/cdk.out/
+node_modules/
+
+# Eval artifacts & local env
+.env
+.env.*
+eval-results/
+*.log
+.DS_Store

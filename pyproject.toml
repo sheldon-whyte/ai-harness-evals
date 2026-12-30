@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-harness-evals"
+version = "0.1.0"
+description = "Model-agnostic AI harness on Amazon Bedrock Converse with routing, tool use, guardrails, and an eval-driven ship gate."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [{ name = "Sheldon Whyte" }]
+keywords = ["aws", "bedrock", "ai-harness", "evals", "llm-routing", "enterprise-architecture"]
+dependencies = [
+    "boto3>=1.35.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+infra = [
+    "aws-cdk-lib>=2.160.0",
+    "constructs>=10.3.0,<11.0.0",
+]
+
+[project.scripts]
+ai-harness = "harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harness", "evals"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
