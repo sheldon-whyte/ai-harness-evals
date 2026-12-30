@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="560" rx="12" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="36" y="42" font-size="20" font-weight="700" fill="#0f172a">Model-Agnostic AI Harness &amp; Eval Gate Architecture</text>
+  <text x="36" y="64" font-size="13" fill="#475569">Northline Cargo Vendor Invoice Exceptions Agent — Swap models via YAML, prove it with evals first</text>
+
+  <!-- App Box -->
+  <rect x="36" y="130" width="200" height="118" rx="10" fill="#ffffff" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="36" y="130" width="200" height="30" rx="10" fill="#1e3a5f"/>
+  <rect x="36" y="148" width="200" height="12" fill="#1e3a5f"/>
+  <text x="136" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">APPLICATION LAYER</text>
+  <text x="136" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Northline Cargo</text>
+  <text x="136" y="205" text-anchor="middle" font-size="12" fill="#334155">Invoice Exceptions Agent</text>
+  <text x="136" y="230" text-anchor="middle" font-size="11" fill="#64748b">Never calls a model directly</text>
+
+  <!-- Arrow App -> Harness -->
+  <line x1="236" y1="189" x2="282" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Harness Container -->
+  <rect x="288" y="92" width="410" height="260" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="306" y="118" font-size="13" font-weight="700" fill="#1e3a8a">MODEL-AGNOSTIC AI HARNESS (configs/*.yaml)</text>
+
+  <!-- Router -->
+  <rect x="308" y="134" width="175" height="90" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="395" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Complexity Router</text>
+  <text x="395" y="178" text-anchor="middle" font-size="11" fill="#334155">Simple -&gt; Fast tier</text>
+  <text x="395" y="195" text-anchor="middle" font-size="11" fill="#334155">Complex -&gt; Strong tier</text>
+  <text x="395" y="213" text-anchor="middle" font-size="10" fill="#64748b">Amount · Keywords · Signals</text>
+
+  <!-- Prompt & Tool Registry -->
+  <rect x="503" y="134" width="175" height="90" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="590" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Prompts &amp; Tools</text>
+  <text x="590" y="178" text-anchor="middle" font-size="11" fill="#334155">lookup_purchase_order</text>
+  <text x="590" y="194" text-anchor="middle" font-size="11" fill="#334155">lookup_receipt</text>
+  <text x="590" y="210" text-anchor="middle" font-size="11" fill="#334155">lookup_invoice_history</text>
+
+  <!-- Guardrails -->
+  <rect x="308" y="242" width="175" height="90" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="395" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Bedrock Guardrails</text>
+  <text x="395" y="286" text-anchor="middle" font-size="11" fill="#334155">Optional hook</text>
+  <text x="395" y="303" text-anchor="middle" font-size="11" fill="#334155">(Off by default)</text>
+  <text x="395" y="320" text-anchor="middle" font-size="10" fill="#64748b">Config-driven ID &amp; version</text>
+
+  <!-- Telemetry & Retries -->
+  <rect x="503" y="242" width="175" height="90" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="590" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Retries &amp; Telemetry</text>
+  <text x="590" y="286" text-anchor="middle" font-size="11" fill="#334155">Backoff + Timeouts</text>
+  <text x="590" y="303" text-anchor="middle" font-size="11" fill="#334155">Tokens · Latency · Cost</text>
+  <text x="590" y="320" text-anchor="middle" font-size="10" fill="#64748b">Structured JSON logs</text>
+
+  <!-- Arrow Harness -> Provider -->
+  <line x1="698" y1="189" x2="748" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Providers Box -->
+  <rect x="754" y="92" width="330" height="260" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="754" y="92" width="330" height="32" rx="12" fill="#0f172a"/>
+  <rect x="754" y="112" width="330" height="12" fill="#0f172a"/>
+  <text x="919" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PLUGGABLE MODEL PROVIDERS</text>
+
+  <!-- Bedrock Provider -->
+  <rect x="774" y="140" width="290" height="106" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="919" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Amazon Bedrock Converse API</text>
+  <text x="919" y="183" text-anchor="middle" font-size="11.5" fill="#334155">Fast tier: Amazon Nova Micro / Lite</text>
+  <text x="919" y="201" text-anchor="middle" font-size="11.5" fill="#334155">Strong tier: Claude Haiku 4.5</text>
+  <text x="919" y="225" text-anchor="middle" font-size="10.5" fill="#92400e">Swap models in YAML — zero code changes</text>
+
+  <!-- Offline Provider -->
+  <rect x="774" y="260" width="290" height="76" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="919" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Offline Provider (Local / CI)</text>
+  <text x="919" y="304" text-anchor="middle" font-size="11.5" fill="#334155">Deterministic tool-use simulator</text>
+  <text x="919" y="322" text-anchor="middle" font-size="10.5" fill="#475569">Fast, strong &amp; weak profiles · $0 AWS spend</text>
+
+  <!-- Eval Gate Bottom Section -->
+  <rect x="36" y="394" width="1048" height="134" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="56" y="420" font-size="13" font-weight="700" fill="#0f172a">EVAL-DRIVEN SHIP GATE (make eval / GitHub Actions CI)</text>
+
+  <!-- Golden Set -->
+  <rect x="56" y="436" width="215" height="74" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="163" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Golden Set (36 Cases)</text>
+  <text x="163" y="479" text-anchor="middle" font-size="11" fill="#334155">Approve · Hold · Route to Human</text>
+  <text x="163" y="496" text-anchor="middle" font-size="10.5" fill="#64748b">Synthetic Northline Cargo data</text>
+
+  <!-- Arrow Golden -> Scoreboard -->
+  <line x1="271" y1="473" x2="328" y2="473" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Arrow Harness -> Scoreboard -->
+  <line x1="493" y1="352" x2="493" y2="430" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Scoreboard -->
+  <rect x="334" y="436" width="330" height="74" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="499" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Multi-Model Scoreboard</text>
+  <text x="499" y="479" text-anchor="middle" font-size="11" fill="#334155">Decision Accuracy · Explanation Rubric</text>
+  <text x="499" y="496" text-anchor="middle" font-size="11" fill="#334155">P95 Latency · Est. Cost / 1k Invoices</text>
+
+  <!-- Arrow Scoreboard -> Threshold Gate -->
+  <line x1="664" y1="473" x2="722" y2="473" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Threshold Gate -->
+  <rect x="728" y="436" width="160" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="808" y="462" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Threshold Gate</text>
+  <text x="808" y="482" text-anchor="middle" font-size="10.5" fill="#475569">configs/eval-thresholds</text>
+  <text x="808" y="497" text-anchor="middle" font-size="10.5" fill="#475569">.yaml</text>
+
+  <!-- SHIP / DON'T SHIP badges -->
+  <line x1="888" y1="455" x2="932" y2="455" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="938" y="436" width="124" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="1000" y="457" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">SHIP</text>
+
+  <line x1="888" y1="491" x2="932" y2="491" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="938" y="476" width="124" height="32" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="1000" y="497" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">DON'T SHIP</text>
+</svg>

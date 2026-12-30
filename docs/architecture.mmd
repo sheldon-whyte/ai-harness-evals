@@ -1,0 +1,21 @@
+flowchart LR
+    App["Northline Cargo App<br/>(Invoice Exceptions Agent)"] --> Harness
+
+    subgraph Harness["Model-Agnostic AI Harness (YAML-Configured)"]
+        direction TB
+        Router["Complexity Router<br/>(Simple -> Fast | Complex -> Strong)"]
+        PromptTools["Prompt & Tool Registry<br/>(lookup_purchase_order, lookup_receipt,<br/>lookup_invoice_history)"]
+        Guardrails["Optional Bedrock Guardrails<br/>(Off by default)"]
+        Telemetry["Retries, Timeouts & Telemetry<br/>(Tokens, Latency, Est. Cost -> JSON Logs)"]
+        Router --> PromptTools --> Guardrails --> Telemetry
+    end
+
+    Harness --> Provider{"Pluggable Provider<br/>Interface"}
+    Provider -->|"AWS (Bedrock Converse API)"| Bedrock["Amazon Bedrock<br/>• Amazon Nova Micro / Lite<br/>• Claude Haiku 4.5<br/>(Swap via YAML only)"]
+    Provider -->|"Local / CI"| Offline["Offline Provider<br/>(Zero AWS Cost)"]
+
+    Golden["Golden Set<br/>(36 Synthetic Cases)"] --> Eval["Eval Gate & Scoreboard<br/>Accuracy · Rubric · P95 Latency · Cost/1k"]
+    Harness --> Eval
+    Eval --> Verdict{"Threshold Gate"}
+    Verdict -->|"All pass"| Ship["SHIP"]
+    Verdict -->|"Any fail"| DontShip["DON'T SHIP"]
